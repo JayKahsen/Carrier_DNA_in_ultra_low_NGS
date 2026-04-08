@@ -1,0 +1,25 @@
+﻿reference,reference bp,community
+Lambda_NEB_zymo,48502,Zymo
+Bacillus_B354_CP118021_CP118022,4223010,Zymo
+Enterococcus faecalis B-537,2895646,Zymo
+Escherichia_coli_B-1109_CP117971_CP117972,4925640,Zymo
+Lactobacillus fermentum B-1840,1907047,Zymo
+Listeria monocytogenes B-33116,3032011,Zymo
+Pseudomonas_aeruginosa_B-3509_CP117974-CP117975,6847078,Zymo
+Salmonella_enterica_B-4212_CP117976_CP117977_CP117978,4825133,Zymo
+Staphylococcus_aureus_B-41012_CP117979,2730382,Zymo
+FUNG: Cryptococcus_neoformans_strain_Y-2534_JAQZRY010000001,26327950,Zymo
+FUNG:Saccharomyces_cerevisiae_strain_Y-567_JAQZRZ010000000,18800852,Zymo
+other_zymo,,Zymo
+Lambda_NEB_atcc,48502,ATCC
+Fusarium_keratoplasticum_ATCC_36031,36031,ATCC
+Malassezia_globosa_ATCC_MYA_4612,4612,ATCC
+Penicillium_chrysogenum_ATCC_10106,10106,ATCC
+Saccharomyces_cerevisiae_ATCC_201390,201390,ATCC
+Trichophyton_interdigitale_ATCC_9533,9533,ATCC
+Aspergillus_fumigatus_ATCC_MYA_4609,4609,ATCC
+Candida_albicans_ATCC_10231,10231,ATCC
+Candida_glabrata_ATCC_2001,2001,ATCC
+Cryptococcus_neoformans_var_grubii_ATCC_208821,208821,ATCC
+Cutaneotrichosporon_dermatis_ATCC_204094,204094,ATCC
+other_atcc,,ATCC
