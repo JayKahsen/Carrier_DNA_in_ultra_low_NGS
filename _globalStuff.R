@@ -71,8 +71,7 @@ message("Libraries loaded.")
 message("160 # Output folders")
 #==============================================================================#
 
-output_data=paste0('output_data/')
-output_plot=paste0('output_plot/')
+set_output()
 wrangled_data_rds=file.path(output_data,'run_first_wrangle_data_df2.rds')
 wrangled_data_xlsx=file.path(output_data,'run_first_wrangle_data_df2.xlsx')
 
