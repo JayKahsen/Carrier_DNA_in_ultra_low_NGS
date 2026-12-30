@@ -26,7 +26,7 @@ The `data_tables/` directory contains analysis-level input spreadsheets, mapping
 ```text
 Carrier_DNA_in_ultra_low_NGS/
 |-- README.md
-|-- Carrier_DNA_in_ultra_low_NGS.pdf
+|-- publication/Using_Carrier_DNA_published.pdf
 |-- helperJ.R
 |-- _globalStuff.R
 |-- 1_run_first_wrangle_data.R
@@ -54,7 +54,7 @@ Carrier_DNA_in_ultra_low_NGS/
 
 | File | Description |
 |------|-------------|
-| `Carrier_DNA_in_ultra_low_NGS.pdf` | Repository copy of the manuscript PDF |
+| `publication/Using_Carrier_DNA_published.pdf` | Repository copy of the manuscript PDF |
 | `helperJ.R` | Shared helper functions used by the analysis scripts |
 | `_globalStuff.R` | Shared setup file that loads helper functions, packages, palettes, and common plotting settings |
 | `1_run_first_wrangle_data.R` | Builds the shared analysis object used by the figure scripts and writes `.rds` and formatted `.xlsx` outputs |
@@ -91,3 +91,7 @@ SVG files are the manuscript-ready figure outputs incorporated into the paper. P
 ## Contact
 
 Jeremy Kahsen - [Jeremy_Kahsen@Rush.edu](mailto:Jeremy_Kahsen@Rush.edu)
+
+## Publication audit and batch execution
+
+Run `Rscript run_figures.R` to render all retained analysis figure scripts with progress and per-script logs. Uses the supplied processed tables; raw sequencing reconstruction is optional. See [PUBLICATION_VALIDATION.md](PUBLICATION_VALIDATION.md) for verified results and remaining gaps. Fresh figures and the formatted audit workbook are in `output_plot/`; reusable analysis objects are in `output_data/`.

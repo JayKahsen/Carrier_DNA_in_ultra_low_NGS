@@ -17,7 +17,6 @@ shared plotting orders, palettes, and common ggplot styling.
 message("40 # Session settings")
 #==============================================================================#
 
-rm(list = ls())
 set.seed(20240725)
 options(scipen = 999)
 
@@ -26,6 +25,11 @@ message("60 # Working directory + helper file")
 #==============================================================================#
 
 get_script_dir <- function() {
+  source_files <- vapply(sys.frames(), function(frame) {
+    if (is.null(frame$ofile)) "" else as.character(frame$ofile)[1]
+  }, character(1))
+  source_files <- source_files[nzchar(source_files)]
+  if (length(source_files)) return(dirname(normalizePath(tail(source_files, 1))))
   cmd_args <- commandArgs(trailingOnly = FALSE)
   file_arg <- grep("^--file=", cmd_args, value = TRUE)
   if (length(file_arg) > 0) {
@@ -73,7 +77,7 @@ message("160 # Output folders")
 
 set_output()
 wrangled_data_rds=file.path(output_data,'run_first_wrangle_data_df2.rds')
-wrangled_data_xlsx=file.path(output_data,'run_first_wrangle_data_df2.xlsx')
+wrangled_data_xlsx=file.path(output_plot,'run_first_wrangle_data_df2.xlsx')
 
 dpi_value=600
 #==============================================================================#
@@ -155,6 +159,9 @@ palette_label <- c(
   'lambda_to'='Lambda:Zymo',
   'pcr_cycles'='Mean PCR Cycles',
   'mean_total_counts'='Mean Total Reads',
+  'mean_on_target_counts'='Mean On Target Reads',
+  'ATCC Detection Percentage'='ATCC Mock Community',
+  'Zymo Detection Percentage'='Zymo Mock Community',
   'standard'='Expected',
   
   'lambda_reads'='Lambda Reads',
@@ -169,7 +176,7 @@ palette_label <- c(
   '0.05 pg ATCC'='0.05 pg',
   '0.5 pg ATCC'='0.5 pg',
   '5 pg ATCC'='5 pg',
-  '50 pg ATCC'='50',
+  '50 pg ATCC'='50 pg',
   
   '3L:1Z'='3',
   '5L:1Z'='5',

@@ -1,4 +1,11 @@
+rm(list = ls())
+
 get_script_dir <- function() {
+  source_files <- vapply(sys.frames(), function(frame) {
+    if (is.null(frame$ofile)) "" else as.character(frame$ofile)[1]
+  }, character(1))
+  source_files <- source_files[nzchar(source_files)]
+  if (length(source_files)) return(dirname(normalizePath(tail(source_files, 1))))
   cmd_args <- commandArgs(trailingOnly = FALSE)
   file_arg <- grep("^--file=", cmd_args, value = TRUE)
   if (length(file_arg) > 0) {
@@ -219,7 +226,7 @@ p=ggplot(df_summary %>% filter(community==selected_community)) +
          color = guide_legend(reverse = TRUE, nrow = 1))+
   facet_grid2(
     title ~ facet_name,
-    labeller = as_labeller(palette_label),
+    labeller = labeller(.cols = palette_label, .rows = palette_label),
     scales = "free"
   ) +
   geom_col(
